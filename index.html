@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <title>Назар Shop - Преміум магазин</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- iOS/Android оптимізація -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="format-detection" content="telephone=no">
+</head>
+<body>
+    <div id="particles-container"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <span class="logo-text">Назар Shop</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="home">Головна</a>
+                <a href="#" class="nav-link" data-page="catalog">Каталог</a>
+                <a href="#" class="nav-link" data-page="about">Про нас</a>
+                <a href="#" class="nav-link" data-page="contacts">Контакти</a>
+            </div>
+            <button class="hamburger" id="hamburger-btn" aria-label="Меню" type="button">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-actions">
+                <button class="btn-icon" id="search-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                </button>
+                <button class="btn-icon" id="user-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </button>
+                <button class="btn-icon cart-btn" id="cart-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page active" id="home-page">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line">Преміум</span>
+                    <span class="title-line gradient-text">Колекція</span>
+                    <span class="title-line">2025</span>
+                </h1>
+                <p class="hero-subtitle">Ексклюзивні товари для вибагливих покупців</p>
+                <button class="btn-hero" id="explore-btn">
+                    Переглянути каталог
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="page" id="catalog-page">
+        <div class="catalog-container">
+            <div class="catalog-header">
+                <h2 class="section-title">Каталог товарів</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Всі</button>
+                    <button class="filter-btn" data-filter="new">Новинки</button>
+                    <button class="filter-btn" data-filter="sale">Знижки</button>
+                </div>
+            </div>
+            <div class="products-grid" id="products-grid"></div>
+        </div>
+    </section>
+
+    <section class="page" id="about-page">
+        <div class="about-container">
+            <h2 class="section-title">Про нас</h2>
+            <div class="about-content">
+                <div class="about-text"></div>
+                <div class="about-stats"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="page" id="contacts-page">
+        <div class="contacts-container">
+            <h2 class="section-title">Контакти</h2>
+            <div class="contacts-grid"></div>
+            <div class="contact-form-section">
+                <h3>Написати нам</h3>
+                <div id="contact-form-wrap">
+                    <!-- Заповнюється через renderContactForm() в JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Кошик</h3>
+            <button class="btn-close" id="close-cart">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Разом:</span>
+                <span class="total-price">0 грн</span>
+            </div>
+            <button class="btn-primary btn-large" id="checkout-btn">Оформити замовлення</button>
+        </div>
+    </div>
+
+    <!-- OVERLAY - потрібен для модалок -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content auth-modal-content">
+            <button class="btn-close modal-close">✕</button>
+
+            <div class="auth-header">
+                <div class="auth-logo">✨</div>
+                <h3 id="auth-title">Вхід до акаунту</h3>
+                <p id="auth-subtitle" class="auth-subtitle">Раді бачити вас знову!</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Вхід</button>
+                <button class="auth-tab" data-tab="register">Реєстрація</button>
+            </div>
+
+            <!-- Google Button -->
+            <button class="btn-google" id="google-auth-btn" onclick="signInWithGoogle()">
+                <svg width="20" height="20" viewBox="0 0 48 48">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+                Продовжити з Google
+            </button>
+
+            <div class="auth-divider"><span>або</span></div>
+
+            <!-- LOGIN FORM -->
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email" placeholder="your@email.com" required autocomplete="email">
+                </div>
+                <div class="form-group auth-password-group">
+                    <label for="login-password">Пароль</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="login-password" name="password" placeholder="Введіть пароль" required autocomplete="current-password">
+                        <button type="button" class="toggle-password" tabindex="-1">👁</button>
+                    </div>
+                </div>
+                <div id="login-error" class="auth-error" style="display:none;"></div>
+                <button type="submit" class="btn-primary btn-auth" id="login-submit-btn">
+                    <span class="btn-text">Увійти</span>
+                    <span class="btn-loader" style="display:none;">⏳</span>
+                </button>
+                <p class="auth-switch">Немає акаунту? <a href="#" id="go-register">Зареєструватися</a></p>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="register-form" class="auth-form" style="display:none;">
+                <div class="form-group">
+                    <label for="reg-name">Ім'я та прізвище</label>
+                    <input type="text" id="reg-name" name="reg-name" placeholder="Іван Іваненко" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="text" id="reg-email" name="reg-email" placeholder="your@email.com" required autocomplete="email" inputmode="email">
+                </div>
+                <div class="form-group">
+                    <label for="reg-phone">Телефон</label>
+                    <input type="tel" id="reg-phone" name="reg-phone" placeholder="+380XXXXXXXXX" required autocomplete="tel">
+                </div>
+                <div class="form-group auth-password-group">
+                    <label for="reg-password">Пароль</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="reg-password" name="reg-password" placeholder="Введіть пароль" required autocomplete="new-password" >
+                        <button type="button" class="toggle-password" tabindex="-1">👁</button>
+                    </div>
+                </div>
+                <div id="register-error" class="auth-error" style="display:none;"></div>
+                <button type="submit" class="btn-primary btn-auth" id="register-submit-btn">
+                    <span class="btn-text">Зареєструватися</span>
+                    <span class="btn-loader" style="display:none;">⏳</span>
+                </button>
+                <p class="auth-switch">Вже маєте акаунт? <a href="#" id="go-login">Увійти</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content modal-large">
+            <button class="btn-close modal-close">✕</button>
+            <h3>Оформлення замовлення</h3>
+            <form id="checkout-form" class="checkout-form">
+                <div class="form-section">
+                    <h4>Особисті дані</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkout-surname">Прізвище</label>
+                            <input type="text" id="checkout-surname" name="surname" required autocomplete="family-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-name">Ім'я</label>
+                            <input type="text" id="checkout-name" name="name" required autocomplete="given-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-patronymic">По батькові</label>
+                            <input type="text" id="checkout-patronymic" name="patronymic" autocomplete="additional-name">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkout-phone">Телефон</label>
+                            <input type="tel" id="checkout-phone" name="phone" required autocomplete="tel">
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-email">Email</label>
+                            <input type="email" id="checkout-email" name="email" required autocomplete="email">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <h4>Доставка</h4>
+                    <div class="form-group">
+                        <label for="checkout-nova-poshta">Нова Пошта (місто та відділення)</label>
+                        <input type="text" id="checkout-nova-poshta" name="nova_poshta" placeholder="м. Київ, відділення №1" required autocomplete="off">
+                    </div>
+                </div>
+                <div class="form-section">
+                    <h4>Оплата</h4>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="cash" checked>
+                            <span>При отриманні на Новій Пошті</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="card">
+                            <span>Наперед на карту</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="order-summary" id="order-summary"></div>
+                <div class="order-total-row">
+                    <span>Загальна сума:</span>
+                    <span class="order-total-price" id="order-total-price">0 грн</span>
+                </div>
+                <button type="submit" class="btn-primary btn-large">Підтвердити замовлення</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content modal-large">
+            <button class="btn-close modal-close">✕</button>
+            <div class="product-modal-content">
+                <div class="product-modal-image">
+                    <img id="modal-product-image" src="" alt="">
+                    <div class="modal-image-gallery" id="modal-image-gallery"></div>
+                </div>
+                <div class="product-modal-info">
+                    <h2 id="modal-product-name"></h2>
+                    <div class="product-modal-price">
+                        <span class="modal-price" id="modal-product-price"></span>
+                        <span class="modal-old-price" id="modal-product-old-price"></span>
+                    </div>
+                    <div class="product-modal-badges" id="modal-product-badges"></div>
+                    <p class="product-modal-description" id="modal-product-description"></p>
+                    <button class="btn-primary btn-large" id="modal-add-to-cart">Додати в кошик</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h3>Замовлення оформлено!</h3>
+            <p>Дякуємо за покупку! Ми зв'яжемося з вами найближчим часом.</p>
+            <button class="btn-primary modal-close">Добре</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
